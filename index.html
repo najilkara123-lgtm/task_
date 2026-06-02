@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Number Counter</title>
+    <style>
+        body {
+            text-align: center;
+            font-family: Arial, sans-serif;
+            margin-top: 100px;
+        }
+
+        #count {
+            font-size: 60px;
+            margin: 20px;
+        }
+
+        button {
+            padding: 10px 20px;
+            margin: 5px;
+            font-size: 18px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Number Counter</h1>
+
+    <div id="count">0</div>
+
+    <button onclick="startCounter()">Start</button>
+    <button onclick="stopCounter()">Stop</button>
+    <button onclick="resetCounter()">Reset</button>
+    <button onclick="increase()">+1</button>
+
+    <script>
+        let count = 0;
+        let timer;
+
+        function startCounter() {
+            if (!timer) {
+                timer = setInterval(() => {
+                    count++;
+                    document.getElementById("count").innerText = count;
+                }, 1000);
+            }
+        }
+
+        function stopCounter() {
+            clearInterval(timer);
+            timer = null;
+        }
+
+        function resetCounter() {
+            stopCounter();
+            count = 0;
+            document.getElementById("count").innerText = count;
+        }
+
+        function increase() {
+            count++;
+            document.getElementById("count").innerText = count;
+        }
+    </script>
+
+</body>
+
+</html>
